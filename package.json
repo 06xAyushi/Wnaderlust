@@ -1,0 +1,12 @@
+{
+  "name": "wanderlust",
+  "version": "1.0.0",
+  "description": "for stays",
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "npm start"
+  }
+}
