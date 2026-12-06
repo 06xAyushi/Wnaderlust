@@ -164,13 +164,27 @@ async function showStay(stay) {
   selectedStay = stay;
   const image = document.querySelector('#stay-img');
   setPhoto(image, stay);
+  const gallery = document.querySelector('#stay-gallery');
+  const photos = stay.photos || [];
+  gallery.hidden = photos.length < 2;
+  gallery.replaceChildren(...photos.map((photo, index) => {
+    const button = element('button', 'secondary', 'Photo ' + (index + 1));
+    button.type = 'button';
+    button.setAttribute('aria-pressed', String(index === 0));
+    button.addEventListener('click', () => {
+      setPhoto(image, { ...stay, image: photo });
+      for (const option of gallery.children) option.setAttribute('aria-pressed', String(option === button));
+    });
+    return button;
+  }));
   document.querySelector('#stay-title').textContent = stay.name;
   document.querySelector('#stay-location').textContent = stay.location;
   document.querySelector('#stay-description').textContent = stay.description;
   document.querySelector('#stay-price').textContent = money.format(stay.price) + ' per night · Up to ' + stay.guests + ' guests';
   const amenities = document.querySelector('#stay-amenities');
-  amenities.hidden = !stay.amenities;
-  amenities.textContent = stay.amenities ? 'Amenities · ' + stay.amenities : '';
+  const features = stay.amenities || stay.highlights?.join(' · ');
+  amenities.hidden = !features;
+  amenities.textContent = features || '';
   document.querySelector('#stay-host').textContent = stay.sample
     ? 'Sample property · A reservation here does not book a real stay.'
     : 'Hosted by ' + stay.hostName + ' · Wanderlust does not collect payment.';

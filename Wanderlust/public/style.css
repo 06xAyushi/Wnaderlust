@@ -75,6 +75,8 @@ input, select, textarea { min-width: 0; width: 100%; padding: 10px; background: 
 dialog { padding: 0; width: min(580px, calc(100% - 24px)); max-height: 92dvh; color: var(--ink); background: var(--paper); border: 0; border-radius: 18px; }
 dialog::backdrop { background: #14201bc9; }
 #stay-img { width: 100%; height: clamp(125px, 30vh, 245px); object-fit: cover; background: #dce3d4; }
+.stay-gallery { display: flex; gap: 8px; padding: 8px 24px 0; }
+.stay-gallery button[aria-pressed="true"] { background: var(--green); color: white; }
 .dialog-content { padding: 16px 24px 24px; }
 .dialog-content h2 { font-size: 34px; }
 #booking { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }

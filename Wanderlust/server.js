@@ -26,7 +26,9 @@ const files = new Map([
   ['/host.js', ['host.js', 'text/javascript; charset=utf-8']],
   ['/messages.js', ['messages.js', 'text/javascript; charset=utf-8']],
   ['/images/hero.webp', ['images/hero.webp', 'image/webp']],
-  ...samples.map(stay => [stay.image, ['images/' + stay.id + '.webp', 'image/webp']])
+  ...samples.flatMap(stay => (stay.photos || [stay.image]).map(photo => [
+    photo, [photo.slice(1), photo.endsWith('.jpg') ? 'image/jpeg' : 'image/webp']
+  ]))
 ]);
 
 function send(res, status, payload) {

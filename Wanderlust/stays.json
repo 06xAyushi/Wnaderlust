@@ -1,8 +1,116 @@
 [
-  {"id":"pine","name":"The Pine Frame","location":"Manali, Himachal Pradesh","category":"Cabins","price":5400,"guests":4,"rating":4.96,"description":"Wake up among the pines in a timber A-frame with tall windows, a reading loft and a deck for morning chai."},
-  {"id":"salt","name":"Salt & Sand Cottage","location":"Assagao, Goa","category":"Beach","price":6800,"guests":4,"rating":4.91,"description":"A palm-shaded cottage with a breezy veranda, just right for slow mornings and evenings by the coast."},
-  {"id":"gulabi","name":"Gulabi Courtyard","location":"Jaipur, Rajasthan","category":"Heritage","price":4200,"guests":2,"rating":4.88,"description":"A pink sandstone haveli with carved arches, a quiet courtyard and a rooftop for sunset."},
-  {"id":"mist","name":"The Mist House","location":"Munnar, Kerala","category":"Mountains","price":5900,"guests":4,"rating":4.94,"description":"A hillside lodge with floor-to-ceiling views of the tea gardens and a covered terrace for misty afternoons."},
-  {"id":"lagoon","name":"Stillwater Houseboat","location":"Alappuzha, Kerala","category":"Waterfront","price":7500,"guests":4,"rating":4.92,"description":"Drift through the backwaters on a wooden houseboat with shaded seating and a private sleeping cabin."},
-  {"id":"jharoka","name":"The Lakeview Villa","location":"Udaipur, Rajasthan","category":"Pools","price":8900,"guests":6,"rating":4.97,"description":"A bright lakeside villa with a private pool, relaxed interiors and plenty of room for a group getaway."}
+  {
+    "id": "pine",
+    "name": "The Pine Frame",
+    "location": "Manali, Himachal Pradesh",
+    "category": "Cabins",
+    "price": 5400,
+    "guests": 4,
+    "rating": 4.96,
+    "description": "Wake up among the pines in a timber A-frame with tall windows, a reading loft and a deck for morning chai.",
+    "photos": [
+      "/images/pine.webp",
+      "/images/pine-2.jpg"
+    ],
+    "highlights": [
+      "Pine forest deck",
+      "Cozy reading loft",
+      "Mountain views & Wi-Fi"
+    ]
+  },
+  {
+    "id": "salt",
+    "name": "Salt & Sand Cottage",
+    "location": "Assagao, Goa",
+    "category": "Beach",
+    "price": 6800,
+    "guests": 4,
+    "rating": 4.91,
+    "description": "A palm-shaded cottage with a breezy veranda, just right for slow mornings and evenings by the coast.",
+    "photos": [
+      "/images/salt.webp",
+      "/images/salt-2.jpg"
+    ],
+    "highlights": [
+      "Shaded garden veranda",
+      "10 min to Vagator Beach",
+      "Indoor-outdoor dining"
+    ]
+  },
+  {
+    "id": "gulabi",
+    "name": "Gulabi Courtyard",
+    "location": "Jaipur, Rajasthan",
+    "category": "Heritage",
+    "price": 4200,
+    "guests": 2,
+    "rating": 4.88,
+    "description": "A pink sandstone haveli with carved arches, a quiet courtyard and a rooftop for sunset.",
+    "photos": [
+      "/images/gulabi.webp",
+      "/images/gulabi-2.jpg"
+    ],
+    "highlights": [
+      "Sandstone courtyard",
+      "Sunset rooftop terrace",
+      "Old City heritage walk"
+    ]
+  },
+  {
+    "id": "mist",
+    "name": "The Mist House",
+    "location": "Munnar, Kerala",
+    "category": "Mountains",
+    "price": 5900,
+    "guests": 4,
+    "rating": 4.94,
+    "description": "A hillside lodge with floor-to-ceiling views of the tea gardens and a covered terrace for misty afternoons.",
+    "photos": [
+      "/images/mist.webp",
+      "/images/mist-2.jpg"
+    ],
+    "highlights": [
+      "Tea estate panorama",
+      "Covered mist terrace",
+      "Fresh estate breakfast"
+    ]
+  },
+  {
+    "id": "lagoon",
+    "name": "Stillwater Houseboat",
+    "location": "Alappuzha, Kerala",
+    "category": "Waterfront",
+    "price": 7500,
+    "guests": 4,
+    "rating": 4.92,
+    "description": "Drift through the backwaters on a wooden houseboat with shaded seating and a private sleeping cabin.",
+    "photos": [
+      "/images/lagoon.webp",
+      "/images/lagoon-2.jpg"
+    ],
+    "highlights": [
+      "Private kettuvallam deck",
+      "Backwater cruise route",
+      "Traditional Kerala meals"
+    ]
+  },
+  {
+    "id": "jharoka",
+    "name": "The Lakeview Villa",
+    "location": "Udaipur, Rajasthan",
+    "category": "Pools",
+    "price": 8900,
+    "guests": 6,
+    "rating": 4.97,
+    "description": "A bright lakeside villa with a private pool, relaxed interiors and plenty of room for a group getaway.",
+    "photos": [
+      "/images/jharoka.webp",
+      "/images/jharoka-2.jpg"
+    ],
+    "highlights": [
+      "Private plunge pool",
+      "Lake Pichola views",
+      "Spacious group lounge"
+    ]
+  }
 ]
