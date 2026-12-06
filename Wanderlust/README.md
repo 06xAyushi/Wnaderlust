@@ -1,12 +1,12 @@
 # Wanderlust
 
-Wanderlust is a local demo for discovering unique stays across India. Browse six sample properties, filter by location, guest capacity and category, save favorites, and make demo reservations.
+Wanderlust is a local vacation rental marketplace. Hosts can publish properties and manage reservations. Guests can search by location, dates, capacity and category, save favorites, and reserve hosted stays. Select **Show sample stays** to try the reservation flow with sample properties.
 
 ## Run in VS Code
 
-1. Install Node.js 20 or newer and extract the ZIP.
-2. Open the extracted `Wanderlust` folder using **File → Open Folder** in VS Code.
-3. Open **Terminal → New Terminal**, then run:
+1. Install Node.js 20 or newer.
+2. Open the repository root or the inner `Wanderlust` app folder in VS Code.
+3. Open **Terminal → New Terminal**, then run `npm.cmd start` in Windows PowerShell or:
 
    ```bash
    npm start
@@ -27,4 +27,10 @@ The project uses standard Node.js, HTML, CSS, and JavaScript. No dependency inst
 | `public/app.js` | Search, category filters, favorites and reservation interface |
 | `public/images/` | Bundled demo property images |
 
-Favorites are stored in the current browser. Demo reservations are saved to `data/bookings.json`, created on first reservation. The server calculates the total and rejects overlapping dates for a property. Dates use Indian Standard Time. This local demo includes sample properties and simulated reservations. There are no accounts or payment integrations.
+Create an account or sign in to reserve stays and manage your trips. Open **Hosting** to create a listing with location, price, capacity, description, amenities, and an optional HTTPS photo URL. Enable **Show in search and accept reservations** when the listing is ready. Unpublishing hides it from guests and keeps existing reservations visible to both parties.
+
+Hosts and guests can exchange private messages from an active reservation. Guests can post one public review after checkout. The server calculates the total, rejects overlapping dates, and checks the price shown to the guest before confirming. Cancelling a reservation reopens its dates. Dates use Indian Standard Time.
+
+The server stores salted password hashes, listings and reservations in `data/users.json`, `data/listings.json` and `data/bookings.json`. Restarting the server ends active sign-in sessions. Favorites are stored per account in the current browser. Sample reservations made before accounts were added continue to block their dates and have no account owner.
+
+This version runs on localhost with file-based storage and does not charge guests or pay hosts.

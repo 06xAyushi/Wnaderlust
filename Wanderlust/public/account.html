@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfaf5">
+  <title>Your account · Wanderlust</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/account.js" defer></script>
+</head>
+<body>
+  <header class="shell top">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true">✦</span> Wanderlust</a>
+    <a class="nav-link" href="/">← Explore stays</a>
+  </header>
+  <main class="shell account-layout">
+    <div class="account-scenery" role="img" aria-label="A quiet getaway in India"></div>
+    <section class="account-panel" aria-labelledby="account-title">
+      <div class="account-tabs" aria-label="Account options">
+        <button type="button" id="sign-in" aria-pressed="true">Sign in</button>
+        <button type="button" id="sign-up" aria-pressed="false">Create account</button>
+      </div>
+      <h1 id="account-title">Welcome back.</h1>
+      <p id="account-intro">Sign in to reserve stays and manage your trips.</p>
+      <form id="account-form" method="post" action="/api/auth/sign-in">
+        <label id="name-field" hidden>Name<input name="name" autocomplete="name" maxlength="80" placeholder="Your name" disabled></label>
+        <label>Email<input name="email" type="email" autocomplete="username" maxlength="254" placeholder="you@example.com" required></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" maxlength="128" placeholder="Your password" aria-describedby="password-hint" required></label>
+        <p id="password-hint" hidden>Use at least 10 characters.</p>
+        <button class="primary" type="submit" id="account-submit">Sign in</button>
+        <p id="account-feedback" role="status"></p>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

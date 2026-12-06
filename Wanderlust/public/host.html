@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hosting · Wanderlust</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/messages.js" defer></script>
+  <script src="/host.js" defer></script>
+</head>
+<body>
+  <header class="shell top">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true">✦</span> Wanderlust</a>
+    <a class="nav-link" href="/">← Explore stays</a>
+  </header>
+  <main class="shell host">
+    <h1>Hosting</h1>
+    <p id="host-status" role="status">Loading your dashboard…</p>
+    <a class="primary booking-login" id="host-login" href="/account?next=host" hidden>Sign in to host</a>
+    <div id="host-dashboard" hidden>
+      <div class="hosting-layout">
+        <section class="host-editor" aria-labelledby="editor-title">
+          <h2 id="editor-title">New listing</h2>
+          <form id="listing-form">
+            <label class="wide">Property name<input name="name" maxlength="100" required></label>
+            <label class="wide">Location<input name="location" maxlength="120" placeholder="City, region" required></label>
+            <label>Category<select name="category"><option>Homes</option><option>Apartments</option><option>Cabins</option><option>Beach</option><option>Heritage</option><option>Mountains</option><option>Waterfront</option><option>Pools</option></select></label>
+            <label>Maximum guests<input name="guests" type="number" min="1" max="16" value="2" required></label>
+            <label class="wide">Nightly price in ₹<input name="price" type="number" min="1" max="1000000" required></label>
+            <label class="wide">Description<textarea name="description" rows="4" maxlength="1000" required></textarea></label>
+            <label class="wide">Amenities<input name="amenities" maxlength="300" placeholder="Wi-Fi, kitchen, parking"></label>
+            <label class="wide">Photo URL<input name="image" type="url" maxlength="600" placeholder="https://"></label>
+            <label class="wide checkbox"><input name="published" type="checkbox"> Show in search and accept reservations</label>
+            <button type="submit" class="primary" id="save-listing">Save listing</button>
+            <button type="button" class="secondary" id="new-listing" hidden>New listing</button>
+            <p class="wide" id="editor-status" role="status"></p>
+          </form>
+        </section>
+        <section aria-labelledby="listing-heading">
+          <h2 id="listing-heading">Your listings</h2>
+          <div id="host-listings" class="host-stack"></div>
+          <h2>Guest reservations</h2>
+          <div id="host-reservations" class="host-stack"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
