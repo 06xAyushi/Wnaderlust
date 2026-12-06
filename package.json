@@ -1,12 +1,15 @@
 {
   "name": "wanderlust",
   "version": "1.0.0",
-  "description": "for stays",
+  "description": "Wanderlust — Demo vacation rental marketplace for unique stays across India",
   "license": "ISC",
   "author": "",
   "type": "commonjs",
-  "main": "index.js",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
-    "test": "npm start"
+    "start": "node Wanderlust/server.js",
+    "dev": "node --watch Wanderlust/server.js"
   }
 }

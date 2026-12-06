@@ -1,30 +1,44 @@
 # Wanderlust
 
-Wanderlust is a local demo for discovering unique stays across India. Browse six sample properties, filter by location, guest capacity and category, save favorites, and make demo reservations.
+Wanderlust is a local demo for discovering unique stays across India. Browse six sample properties, search by destination, filter by category and guest count, save favorites in your browser, and make demo reservations stored locally in JSON.
 
-## Run in VS Code
+## Run in VS Code PowerShell (Windows)
 
-1. Install Node.js 20 or newer and extract the ZIP.
-2. Open the extracted `Wanderlust` folder using **File → Open Folder** in VS Code.
-3. Open **Terminal → New Terminal**, then run:
+1. Install **Node.js 20 or newer** (`node -v`).
+2. Open the `Wanderlust` folder in VS Code (**File → Open Folder**).
+3. Open **Terminal → New Terminal** (PowerShell) and run:
 
-   ```bash
+   ```powershell
    npm start
    ```
 
-4. Open http://localhost:3000. Use Ctrl+C in the terminal to stop the server. Use `npm run dev` for automatic server restarts while editing the backend.
+   If you opened the parent repository folder instead, run:
 
-The project uses standard Node.js, HTML, CSS, and JavaScript. No dependency installation, API keys, internet connection, or database setup is required once you have the project and Node.js.
+   ```powershell
+   cd Wanderlust
+   npm start
+   ```
 
-## Source files
+4. Open **http://localhost:3000** in your browser.
+5. Use `Ctrl + C` in the terminal to stop the server, or run `npm run dev` to automatically restart the server when editing `server.js`.
+
+No `npm install`, database server, internet access, or API keys are required.
+
+## Source Files
 
 | Path | Purpose |
 | --- | --- |
-| `server.js` | HTTP server, listing endpoint, reservation validation and persistence |
-| `stays.json` | Six sample properties with prices and descriptions |
-| `public/index.html` | Main page and reservation dialog |
-| `public/style.css` | Responsive layout and visual styling |
-| `public/app.js` | Search, category filters, favorites and reservation interface |
-| `public/images/` | Bundled demo property images |
+| `server.js` | Node.js HTTP server, static asset serving, `/api/stays` and `/api/bookings` endpoints, validation, and JSON persistence |
+| `stays.json` | Six sample stays in Manali, Goa, Jaipur, Munnar, Alappuzha, and Udaipur with photos and highlights |
+| `public/index.html` | Main page layout and property details/booking `<dialog>` |
+| `public/style.css` | Warm cream & deep green visual theme and responsive desktop/tablet/mobile styles |
+| `public/app.js` | Search, category/guest filters, gallery switcher, `localStorage` favorites, and booking UI |
+| `public/images/` | Bundled hero and property photographs |
+| `data/bookings.json` | Auto-created on your first demo reservation to store bookings locally |
 
-Favorites are stored in the current browser. Demo reservations are saved to `data/bookings.json`, created on first reservation. The server calculates the total and rejects overlapping dates for a property. Dates use Indian Standard Time. This local demo includes sample properties and simulated reservations. There are no accounts or payment integrations.
+## How It Works (Interview Quick Notes)
+
+- **Server-side pricing & validation**: Even though the browser shows a live price preview (`nights × price`), `POST /api/bookings` recalculates `nights * stay.price` on the server from `stays.json` so client-side edits cannot alter the price.
+- **Overlap prevention**: A new booking `[checkIn, checkOut)` overlaps an existing booking for the same `stayId` when `checkIn < existing.checkOut && checkOut > existing.checkIn`. Checking out on the same day another guest checks in is allowed.
+- **Atomic file writes**: Bookings are written to `bookings.json.tmp` and renamed to `bookings.json` so partial writes do not corrupt saved data.
+- **Favorites**: Stored under `wanderlust-favorites` in browser `localStorage`; there are no user accounts or real payments in this demo.
