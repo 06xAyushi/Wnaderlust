@@ -8,6 +8,8 @@ const samples = require('./stays.json').map(stay => ({
 }));
 
 const dataDir = process.env.DATA_DIR || path.join(__dirname, 'data');
+const appOrigin = process.env.APP_ORIGIN ? new URL(process.env.APP_ORIGIN).origin : null;
+const listenHost = process.env.HOST || (appOrigin ? '0.0.0.0' : '127.0.0.1');
 const bookingFile = path.join(dataDir, 'bookings.json');
 const listingFile = path.join(dataDir, 'listings.json');
 const readRecords = file => fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : [];
@@ -57,7 +59,7 @@ function writeRecords(file, records) {
   fs.renameSync(file + '.tmp', file);
 }
 
-const auth = createAuth(dataDir, send, readBody);
+const auth = createAuth(dataDir, send, readBody, appOrigin?.startsWith('https:'));
 const categories = ['Cabins', 'Beach', 'Heritage', 'Mountains', 'Waterfront', 'Pools', 'Apartments', 'Homes'];
 
 function listingInput(body) {
@@ -120,7 +122,7 @@ const server = http.createServer(async (req, res) => {
     const url = new URL(req.url, 'http://localhost');
     if (['POST', 'PUT', 'DELETE'].includes(req.method) && url.pathname.startsWith('/api/')) {
       if (req.headers['sec-fetch-site'] === 'cross-site' ||
-          (req.headers.origin && req.headers.origin !== 'http://' + req.headers.host)) {
+          (req.headers.origin && req.headers.origin !== (appOrigin || 'http://' + req.headers.host))) {
         return send(res, 403, { error: 'This action must come from Wanderlust.' });
       }
       if (req.method !== 'DELETE' && req.headers['content-type']?.split(';')[0] !== 'application/json') {
@@ -242,4 +244,4 @@ const server = http.createServer(async (req, res) => {
 });
 
 const port = Number(process.env.PORT || 3000);
-server.listen(port, '127.0.0.1', () => console.log('Wanderlust is running at http://localhost:' + server.address().port));
+server.listen(port, listenHost, () => console.log('Wanderlust is running at ' + (appOrigin || 'http://localhost:' + server.address().port)));

@@ -34,3 +34,7 @@ Hosts and guests can exchange private messages from an active reservation. Guest
 The server stores salted password hashes, listings and reservations in `data/users.json`, `data/listings.json` and `data/bookings.json`. Restarting the server ends active sign-in sessions. Favorites are stored per account in the current browser. Sample reservations made before accounts were added continue to block their dates and have no account owner.
 
 This version runs on localhost with file-based storage and does not charge guests or pay hosts.
+
+## Deploy the Node app
+
+Use a Node.js 20+ hosting service with the repository root as the working directory and `npm start` as the start command. Set `APP_ORIGIN` to the public HTTPS origin and `DATA_DIR` to a mounted persistent directory. The server uses the platform's `PORT` and listens on all interfaces when `APP_ORIGIN` is set. Run one instance with this file-based store.

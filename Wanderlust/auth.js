@@ -7,7 +7,7 @@ const deriveKey = promisify(scrypt);
 const sessionAge = 60 * 60 * 24 * 7;
 const cookie = 'wanderlust_session';
 
-module.exports = function createAuth(dataDir, send, readBody) {
+module.exports = function createAuth(dataDir, send, readBody, secureCookie) {
   const usersFile = path.join(dataDir, 'users.json');
   const users = fs.existsSync(usersFile) ? JSON.parse(fs.readFileSync(usersFile, 'utf8')) : [];
   const sessions = new Map();
@@ -18,7 +18,8 @@ module.exports = function createAuth(dataDir, send, readBody) {
   const tokenFor = req => req.headers.cookie?.match(/(?:^|;\s*)wanderlust_session=([a-f0-9]{64})(?:;|$)/)?.[1];
   const publicUser = ({ id, name, email }) => ({ id, name, email });
   const setCookie = (res, token, age) => {
-    res.setHeader('Set-Cookie', cookie + '=' + token + '; Path=/; HttpOnly; SameSite=Strict; Max-Age=' + age);
+    const attributes = '; Path=/; HttpOnly; SameSite=Strict; Max-Age=' + age;
+    res.setHeader('Set-Cookie', cookie + '=' + token + attributes + (secureCookie ? '; Secure' : ''));
   };
 
   function currentUser(req) {
