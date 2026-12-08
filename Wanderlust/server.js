@@ -123,8 +123,12 @@ const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'http://localhost');
     if (['POST', 'PUT', 'DELETE'].includes(req.method) && url.pathname.startsWith('/api/')) {
-      if (req.headers['sec-fetch-site'] === 'cross-site' ||
-          (req.headers.origin && req.headers.origin !== (appOrigin || 'http://' + req.headers.host))) {
+      const origin = req.headers.origin;
+      const fetchSite = req.headers['sec-fetch-site'];
+      const expectedOrigin = appOrigin || 'http://' + req.headers.host;
+      // Browsers set this header based on the public URL, even behind a proxy.
+      const browserSameOrigin = fetchSite === 'same-origin' && /^https?:\/\//.test(origin);
+      if (fetchSite === 'cross-site' || (origin && origin !== expectedOrigin && !browserSameOrigin)) {
         return send(res, 403, { error: 'This action must come from Wanderlust.' });
       }
       if (req.method !== 'DELETE' && req.headers['content-type']?.split(';')[0] !== 'application/json') {
